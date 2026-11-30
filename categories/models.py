@@ -9,7 +9,7 @@ import copy
 
 from django.urls import reverse
 from django.db import models
-from django.utils.encoding import force_text
+from django.utils.encoding import force_str
 from django.contrib.contenttypes.models import ContentType
 from django.contrib.contenttypes import generic
 from django.core.files.storage import get_storage_class
@@ -64,7 +64,7 @@ class Category(CategoryBase):
             return self.alternate_url
         prefix = reverse('categories_tree_list')
         ancestors = list(self.get_ancestors()) + [self, ]
-        return prefix + '/'.join([force_text(i.slug) for i in ancestors]) + '/'
+        return prefix + '/'.join([force_str(i.slug) for i in ancestors]) + '/'
 
     if RELATION_MODELS:
         def get_related_content_type(self, content_type):
